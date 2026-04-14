@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GIS Map - Natural Resources</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0a3d62;
+    color: white;
+    padding: 10px 20px;
+}
+
+.close-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Map */
+#map {
+    height: 90vh;
+    width: 100%;
+    position: relative;
+}
+
+/* 🎥 Video Overlay */
+.video-overlay {
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    width: 300px;
+    background: white;
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+.video-header {
+    background: #0a3d62;
+    color: white;
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.video-overlay iframe {
+    width: 100%;
+    height: 180px;
+}
+
+/* ================= PULSE ================= */
+
+/* Base */
+.pulse {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    position: relative;
+}
+
+/* Animation */
+.pulse::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    position: absolute;
+    animation: pulse 1.5s infinite;
+}
+
+/* Water */
+.pulse.water { background: blue; }
+.pulse.water::after { background: rgba(0,0,255,0.4); }
+
+/* Forest */
+.pulse.forest { background: green; }
+.pulse.forest::after { background: rgba(0,128,0,0.4); }
+
+/* Mineral */
+.pulse.mineral { background: orange; }
+.pulse.mineral::after { background: rgba(255,165,0,0.4); }
+
+/* Energy */
+.pulse.energy { background: gold; }
+.pulse.energy::after { background: rgba(255,215,0,0.4); }
+
+/* Animation */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>🌍 GIS Map - Natural Resources</h2>
+    <button class="close-btn" onclick="goHome()">Close ✖</button>
+</div>
+
+<div id="map">
+
+    <!-- 🎥 VIDEO -->
+    <div class="video-overlay" id="videoBox">
+        <div class="video-header">
+            <span>Resource Video</span>
+            <button onclick="closeVideo()">✖</button>
+        </div>
+        <iframe src="https://www.youtube.com/embed/1kUE0BZtTRc"></iframe>
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+// Navigation
+function goHome() {
+    window.location.href = "index.html";
+}
+
+function closeVideo() {
+    document.getElementById("videoBox").style.display = "none";
+}
+
+// Map
+var map = L.map('map').setView([22.9734, 78.6569], 5);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+}).addTo(map);
+
+// Pulse icon
+function createPulseIcon(type) {
+    return L.divIcon({
+        className: '',
+        html: `<div class="pulse ${type}"></div>`,
+        iconSize: [20, 20]
+    });
+}
+
+// Data
+const resources = [
+    {name: "Delhi", coords: [28.6139,77.2090], type: "water"},
+    {name: "Mumbai", coords: [19.0760,72.8777], type: "forest"},
+    {name: "Bhopal", coords: [23.2599,77.4126], type: "mineral"},
+    {name: "Chennai", coords: [13.0827,80.2707], type: "energy"}
+];
+
+// Markers
+resources.forEach((res, index) => {
+    setTimeout(() => {
+        let marker = L.marker(res.coords, {
+            icon: createPulseIcon(res.type)
+        }).addTo(map);
+
+        marker.bindPopup(`<b>${res.name}</b><br>${res.type}`);
+
+        marker.on('click', function () {
+            document.getElementById("videoBox").style.display = "block";
+        });
+
+    }, index * 500);
+});
+
+</script>
+
+</body>
+</html>

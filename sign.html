@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Natural Resources Portal | Government of India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #1a3a5c;
+            --primary-dark-blue: #0f2c4a;
+            --secondary-blue: #2980b9;
+            --gold: #e6a017;
+            --light-bg: #f4f7f9;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef2f5 0%, #dce3ec 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Government Header - Blue Theme */
+        .gov-header {
+            background: var(--primary-blue);
+            border-bottom: 3px solid var(--gold);
+            padding: 12px 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .emblem {
+            width: 55px;
+            height: 55px;
+            filter: brightness(0) invert(1);
+        }
+
+        .gov-text h1 {
+            color: #FFD966;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .gov-text h2 {
+            color: #FFD966;
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 0;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Guest View Section - Sustainable Natural Resources Portal */
+        .guest-view {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 160px);
+            padding: 60px 20px;
+            position: relative;
+            background: url('https://nagalandtribune.in/wp-content/uploads/2023/05/20230528_115524.jpeg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .guest-view::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+
+        .guest-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .guest-content i {
+            font-size: 80px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        .guest-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .guest-content p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 35px;
+            line-height: 1.6;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .guest-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-guest {
+            padding: 14px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-login {
+            background: var(--gold);
+            color: var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(230, 160, 23, 0.3);
+        }
+
+        .btn-login:hover {
+            background: #f0b83a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 160, 23, 0.4);
+        }
+
+        .btn-register {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--gold);
+        }
+
+        .btn-register:hover {
+            background: rgba(230, 160, 23, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Auth Container with Parliament Background - TRANSPARENT */
+        .auth-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            position: relative;
+            background: url('https://nagalandtribune.in/wp-content/uploads/2023/05/20230528_115524.jpeg') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: none;
+        }
+
+        .auth-container.active {
+            display: flex;
+        }
+
+        .guest-view.hide {
+            display: none;
+        }
+
+        /* Semi-transparent overlay for better readability */
+.auth-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    max-width: 480px;
+    width: 100%;
+    border-radius: 32px;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+}
+
+.auth-header {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark-blue));
+    padding: 24px 20px;
+    text-align: center;
+    color: white;
+}
+
+.auth-header i {
+    font-size: 42px;
+    margin-bottom: 10px;
+    color: var(--gold);
+}
+
+.auth-header h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.auth-header p {
+    font-size: 0.8rem;
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
+.auth-body {
+    padding: 24px 24px;
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+    font-size: 0.85rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 40px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    background: white;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--secondary-blue);
+    box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.2);
+}
+
+.input-group input::placeholder {
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+/* Primary Auth Button - Smaller Fixed Size */
+.btn-auth {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    display: inline-block;
+    text-align: center;
+    letter-spacing: 0.5px;
+    box-sizing: border-box;
+}
+
+.btn-auth:hover {
+    background: linear-gradient(135deg, var(--primary-dark-blue), var(--primary-blue));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 58, 92, 0.3);
+}
+
+.btn-auth:active {
+    transform: translateY(0);
+}
+
+/* Secondary/Back Button - Smaller */
+.btn-back {
+    background: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    padding: 9px 16px;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-back:hover {
+    background: #f5f5f5;
+    border-color: var(--secondary-blue);
+    color: var(--secondary-blue);
+}
+
+/* Guest View Buttons - Smaller */
+.btn-guest {
+    padding: 10px 28px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-login {
+    background: var(--gold);
+    color: var(--primary-blue);
+    box-shadow: 0 3px 10px rgba(230, 160, 23, 0.3);
+}
+
+.btn-login:hover {
+    background: #f0b83a;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(230, 160, 23, 0.4);
+}
+
+.btn-register {
+    background: transparent;
+    color: white;
+    border: 1.5px solid var(--gold);
+}
+
+.btn-register:hover {
+    background: rgba(230, 160, 23, 0.15);
+    transform: translateY(-2px);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.auth-footer a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+    font-size: 0.85rem;
+}
+
+.auth-footer a:hover {
+    color: var(--secondary-blue);
+    text-decoration: underline;
+}
+
+/* Error and Success Messages - Smaller */
+.error-msg {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 10px 14px;
+    border-radius: 40px;
+    text-align: center;
+    font-size: 0.8rem;
+    margin-bottom: 16px;
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.success-msg {
+    background: #dcfce7;
+    color: #166534;
+    padding: 10px 14px;
+    border-radius: 40px;
+    text-align: center;
+    font-size: 0.8rem;
+    margin-bottom: 16px;
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Back to Home Link */
+.back-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #666;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--primary-blue);
+    text-decoration: underline;
+}
+
+/* Button Group for Auth Footer */
+.auth-footer-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+    .auth-header {
+        padding: 20px 16px;
+    }
+    
+    .auth-header i {
+        font-size: 36px;
+    }
+    
+    .auth-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .auth-header p {
+        font-size: 0.75rem;
+    }
+    
+    .auth-body {
+        padding: 20px 18px;
+    }
+    
+    .input-group {
+        margin-bottom: 14px;
+    }
+    
+    .input-group input {
+        padding: 9px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .input-group label {
+        font-size: 0.8rem;
+    }
+    
+    .btn-auth {
+        padding: 9px 14px;
+        font-size: 0.85rem;
+    }
+    
+    .btn-back {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+    
+    .btn-guest {
+        padding: 8px 22px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        margin: 0 16px;
+    }
+    
+    .auth-header h3 {
+        font-size: 1.1rem;
+    }
+    
+    .input-group label {
+        font-size: 0.75rem;
+    }
+    
+    .input-group input {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .btn-auth {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .btn-guest {
+        padding: 7px 18px;
+        font-size: 0.8rem;
+    }
+    
+    .error-msg, .success-msg {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+    }
+}
+
+/* Guest View Container Adjustments */
+.guest-content h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.guest-content p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+.guest-content i {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 640px) {
+    .guest-content h1 {
+        font-size: 1.5rem;
+    }
+    
+    .guest-content p {
+        font-size: 0.85rem;
+    }
+    
+    .guest-content i {
+        font-size: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .guest-content h1 {
+        font-size: 1.3rem;
+    }
+    
+    .guest-content p {
+        font-size: 0.8rem;
+    }
+}
+        /* Footer - Blue Theme */
+        .gov-footer {
+            background: var(--primary-dark-blue);
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            margin-top: auto;
+        }
+
+        .gov-footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .gov-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatIcon {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .guest-content h1 {
+                font-size: 1.8rem;
+            }
+            .guest-content p {
+                font-size: 0.95rem;
+            }
+            .btn-guest {
+                padding: 10px 28px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            .auth-card {
+                margin: 0 16px;
+            }
+            .auth-header h3 {
+                font-size: 1.3rem;
+            }
+            .auth-body {
+                padding: 24px 20px;
+            }
+            .auth-container {
+                padding: 40px 16px;
+                background-attachment: scroll;
+            }
+            .guest-view {
+                padding: 40px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gov-text h1 {
+                font-size: 1rem;
+            }
+            .gov-text h2 {
+                font-size: 0.7rem;
+            }
+            .guest-content h1 {
+                font-size: 1.4rem;
+            }
+            .guest-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-guest {
+                width: 200px;
+                justify-content: center;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-blue);
+        }
+    </style>
+</head>
+<body>
+
+<header class="gov-header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo-area">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="Emblem of India" class="emblem">
+                <div class="gov-text">
+                    <h1>भारत सरकार | Government of India</h1>
+                    <h2>Ministry of Environment, Forest and Climate Change (प्रकृति मंत्रालय)</h2>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Resources</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<!-- Guest View Section -->
+<div class="guest-view" id="guestView">
+    <div class="guest-content">
+        <i class="fas fa-tree"></i>
+        <h1>Sustainable Natural Resources Portal</h1>
+        <p>Explore India's renewable & non-renewable wealth, live data, and government initiatives.</p>
+        <div class="guest-buttons">
+            <button class="btn-guest btn-login" onclick="showAuthModal('login')">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <button class="btn-guest btn-register" onclick="showAuthModal('signup')">
+                <i class="fas fa-user-plus"></i> Register
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Auth Container (Hidden by default) -->
+<div class="auth-container" id="authContainer">
+    <div class="auth-card" id="authCard">
+        <div class="auth-header">
+            <i class="fas fa-tree"></i>
+            <h3 id="formTitle">Login</h3>
+            <p>Access your Natural Resources Portal account</p>
+        </div>
+        <div class="auth-body">
+            <div id="errorMsg" class="error-msg"></div>
+            <div id="successMsg" class="success-msg"></div>
+            
+            <form id="authForm">
+                <div class="input-group" id="nameGroup" style="display: none;">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="fullName" placeholder="e.g., Rajesh Kumar">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-envelope"></i> Email / Username</label>
+                    <input type="text" id="email" placeholder="Email or Username" required>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <div class="input-group" id="confirmGroup" style="display: none;">
+                    <label><i class="fas fa-check-circle"></i> Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password">
+                </div>
+                <button type="submit" class="btn-auth" id="submitBtn">Login</button>
+            </form>
+            
+            <div class="auth-footer">
+                <span id="toggleText">Don't have an account? </span>
+                <a id="toggleLink">Sign up here</a>
+            </div>
+            <div class="auth-footer">
+                <a href="#" onclick="goBackToGuest()" style="color: #666;">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="gov-footer">
+    <div class="container">
+        <p>© 2025 Ministry of Environment, Forest and Climate Change. All Rights Reserved.</p>
+        <p>National Natural Resources Management System</p>
+    </div>
+</footer>
+
+<script>
+    // ==================== AUTHENTICATION SYSTEM ====================
+    
+    // Default admin account
+    const DEFAULT_ADMIN = {
+        username: "Admin",
+        email: "admin@nrm.gov.in",
+        password: "Admin123",
+        role: "admin"
+    };
+    
+    // Load users from localStorage or initialize with admin
+    let users = JSON.parse(localStorage.getItem('nrm_users')) || [];
+    
+    // Ensure admin exists in users array
+    const adminExists = users.some(u => u.email === DEFAULT_ADMIN.email || u.username === DEFAULT_ADMIN.username);
+    if (!adminExists) {
+        users.unshift(DEFAULT_ADMIN);
+        localStorage.setItem('nrm_users', JSON.stringify(users));
+    }
+    
+    // State management
+    let isLoginMode = true;
+    let currentAuthMode = 'login';
+    
+    // DOM elements
+    const guestView = document.getElementById('guestView');
+    const authContainer = document.getElementById('authContainer');
+    const formTitle = document.getElementById('formTitle');
+    const submitBtn = document.getElementById('submitBtn');
+    const confirmGroup = document.getElementById('confirmGroup');
+    const nameGroup = document.getElementById('nameGroup');
+    const toggleLink = document.getElementById('toggleLink');
+    const toggleText = document.getElementById('toggleText');
+    const authForm = document.getElementById('authForm');
+    const errorDiv = document.getElementById('errorMsg');
+    const successDiv = document.getElementById('successMsg');
+    
+    // Input elements
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+
+    // Show Auth Modal
+    window.showAuthModal = function(mode) {
+        currentAuthMode = mode;
+        isLoginMode = (mode === 'login');
+        
+        if (mode === 'login') {
+            formTitle.innerText = 'Login';
+            submitBtn.innerText = 'Login';
+            confirmGroup.style.display = 'none';
+            nameGroup.style.display = 'none';
+            toggleText.innerText = "Don't have an account? ";
+            toggleLink.innerText = 'Sign up here';
+            fullNameInput.removeAttribute('required');
+            confirmPasswordInput.removeAttribute('required');
+            emailInput.placeholder = "Email or Username";
+        } else {
+            formTitle.innerText = 'Create Account';
+            submitBtn.innerText = 'Sign Up';
+            confirmGroup.style.display = 'block';
+            nameGroup.style.display = 'block';
+            toggleText.innerText = "Already have an account? ";
+            toggleLink.innerText = 'Login here';
+            fullNameInput.setAttribute('required', 'required');
+            confirmPasswordInput.setAttribute('required', 'required');
+            emailInput.placeholder = "you@example.com";
+        }
+        
+        guestView.classList.add('hide');
+        authContainer.classList.add('active');
+        errorDiv.style.display = 'none';
+        successDiv.style.display = 'none';
+        authForm.reset();
+    };
+
+    // Go back to guest view
+    window.goBackToGuest = function() {
+        guestView.classList.remove('hide');
+        authContainer.classList.remove('active');
+        authForm.reset();
+        errorDiv.style.display = 'none';
+        successDiv.style.display = 'none';
+    };
+
+    // Helper function to show messages
+    function showMessage(element, text, isSuccess = false) {
+        element.textContent = text;
+        element.style.display = 'block';
+        if (isSuccess) {
+            element.style.background = '#dcfce7';
+            element.style.color = '#166534';
+        } else {
+            element.style.background = '#fee2e2';
+            element.style.color = '#b91c1c';
+        }
+        setTimeout(() => {
+            element.style.display = 'none';
+        }, 4000);
+    }
+
+    // Toggle between Sign Up and Login modes
+    function toggleMode() {
+        isLoginMode = !isLoginMode;
+        if (isLoginMode) {
+            // LOGIN MODE
+            formTitle.innerText = 'Login';
+            submitBtn.innerText = 'Login';
+            confirmGroup.style.display = 'none';
+            nameGroup.style.display = 'none';
+            toggleText.innerText = "Don't have an account? ";
+            toggleLink.innerText = 'Sign up here';
+            fullNameInput.removeAttribute('required');
+            confirmPasswordInput.removeAttribute('required');
+            emailInput.placeholder = "Email or Username";
+        } else {
+            // SIGN UP MODE
+            formTitle.innerText = 'Create Account';
+            submitBtn.innerText = 'Sign Up';
+            confirmGroup.style.display = 'block';
+            nameGroup.style.display = 'block';
+            toggleText.innerText = "Already have an account? ";
+            toggleLink.innerText = 'Login here';
+            fullNameInput.setAttribute('required', 'required');
+            confirmPasswordInput.setAttribute('required', 'required');
+            emailInput.placeholder = "you@example.com";
+        }
+        errorDiv.style.display = 'none';
+        successDiv.style.display = 'none';
+        authForm.reset();
+    }
+
+    // Handle form submission
+    authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorDiv.style.display = 'none';
+        successDiv.style.display = 'none';
+
+        const emailOrUsername = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!emailOrUsername || !password) {
+            showMessage(errorDiv, 'Please enter email/username and password.', false);
+            return;
+        }
+
+        if (isLoginMode) {
+            // ========== LOGIN MODE ==========
+            const user = users.find(u => 
+                u.email === emailOrUsername || 
+                u.username === emailOrUsername ||
+                (u.email && u.email.toLowerCase() === emailOrUsername.toLowerCase())
+            );
+            
+            if (user && user.password === password) {
+                // Store session data
+                const sessionData = {
+                    username: user.username || user.fullName || user.email.split('@')[0],
+                    fullName: user.fullName || user.username,
+                    email: user.email,
+                    role: user.role || 'user',
+                    loggedIn: true,
+                    loginTime: new Date().toISOString()
+                };
+                localStorage.setItem('nrm_logged_in', JSON.stringify(sessionData));
+                localStorage.setItem('nrm_user', sessionData.username);
+                localStorage.setItem('nrm_user_role', sessionData.role);
+                
+                showMessage(successDiv, `Welcome ${sessionData.username}! Redirecting to dashboard...`, true);
+                
+                // Redirect to index.html (main dashboard)
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } else {
+                showMessage(errorDiv, 'Invalid email/username or password. Please try again.', false);
+            }
+        } else {
+            // ========== SIGN UP MODE ==========
+            const fullName = fullNameInput.value.trim();
+            const email = emailInput.value.trim();
+            const confirmPass = confirmPasswordInput.value;
+            
+            if (!fullName) {
+                showMessage(errorDiv, 'Please enter your full name.', false);
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage(errorDiv, 'Please enter a valid email address.', false);
+                return;
+            }
+            
+            if (password !== confirmPass) {
+                showMessage(errorDiv, 'Passwords do not match.', false);
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage(errorDiv, 'Password must be at least 6 characters.', false);
+                return;
+            }
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                showMessage(errorDiv, 'An account with this email already exists. Please login.', false);
+                return;
+            }
+            
+            // Create username from email
+            const username = email.split('@')[0];
+            
+            // Register new user
+            const newUser = { 
+                fullName, 
+                username,
+                email, 
+                password, 
+                role: 'user',
+                createdAt: new Date().toISOString() 
+            };
+            users.push(newUser);
+            localStorage.setItem('nrm_users', JSON.stringify(users));
+            
+            showMessage(successDiv, 'Account created successfully! Please login.', true);
+            
+            // Auto switch to login mode after 2 seconds
+            setTimeout(() => {
+                toggleMode();
+                authForm.reset();
+            }, 2000);
+        }
+    });
+
+    // Toggle event listener
+    toggleLink.addEventListener('click', toggleMode);
+
+    // Check if user is already logged in
+    const checkLoggedIn = () => {
+        const loggedIn = localStorage.getItem('nrm_logged_in');
+        if (loggedIn) {
+            try {
+                const session = JSON.parse(loggedIn);
+                if (session.loggedIn) {
+                    window.location.href = 'index.html';
+                }
+            } catch(e) {
+                console.error('Error parsing session:', e);
+            }
+        }
+    };
+    
+    checkLoggedIn();
+    
+    // Demo credentials info
+    console.log('Demo Admin Credentials:');
+    console.log('Email: admin@nrm.gov.in or Username: Admin');
+    console.log('Password: Admin123');
+</script>
+
+</body>
+</html>
